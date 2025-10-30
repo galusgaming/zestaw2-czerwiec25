@@ -1,0 +1,21 @@
+-- Zapytanie 1: najmniejsza wartość priorytetu dla osoby o id=3
+SELECT MIN(priorytet) AS najmniejszy_priorytet
+FROM notatki
+WHERE Osoby_id = 3;
+
+-- Zapytanie 2: nazwa i priorytet notatek, których nazwa zawiera "na"
+SELECT nazwa, priorytet
+FROM notatki
+WHERE nazwa LIKE '%na%';
+
+-- Zapytanie 3: imię osoby i nazwa notatki dla notatek o priorytecie 5 (relacja)
+SELECT o.imie, n.nazwa
+FROM osoby o
+JOIN notatki n ON n.Osoby_id = o.id
+WHERE n.priorytet = 5;
+
+-- Zapytanie 4: dla każdego imienia liczba jego notatek (relacja)
+SELECT o.imie, COUNT(*) AS liczba_notatek
+FROM osoby o
+JOIN notatki n ON n.Osoby_id = o.id
+GROUP BY o.imie;

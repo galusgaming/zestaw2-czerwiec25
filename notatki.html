@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Planer zadań</title>
+  <link rel="stylesheet" href="styl.css">
+</head>
+<body>
+  <div class="kontener">
+    <aside class="boczny">
+      <img src="obraz.jpg" alt="notatki">
+    </aside>
+
+    <div class="kolumna">
+      <header class="naglowek">
+        <h2>Moje zadania</h2>
+      </header>
+
+      <nav class="nawigacja">
+        <input id="noweZadanie" type="text" placeholder="Dodaj zadanie...">
+        <button id="btnDodaj" type="button">Dodaj</button>
+      </nav>
+
+      <main class="glowny">
+        <ul id="lista">
+          <li><span class="tresc">Wyprowadzić psa</span> <button class="wykonane" type="button">Wykonane</button></li>
+          <li><span class="tresc">Gimnastyka</span> <button class="wykonane" type="button">Wykonane</button></li>
+          <li><span class="tresc">Zakupy</span> <button class="wykonane" type="button">Wykonane</button></li>
+          <li><span class="tresc">Spacer z kumplem</span> <button class="wykonane" type="button">Wykonane</button></li>
+          <li><span class="tresc">Odrabianie lekcji z młodszą siostrą</span> <button class="wykonane" type="button">Wykonane</button></li>
+          <li><span class="tresc">Projekt na geografię</span> <button class="wykonane" type="button">Wykonane</button></li>
+        </ul>
+      </main>
+
+      <footer class="stopka">
+        <h3>Notatki: <span id="nr-zdajacego">TOMASZ GAŁA</span></h3>
+      </footer>
+    </div>
+  </div>
+
+  <script>
+    // Podpinanie zdarzeń po załadowaniu DOM
+    function podlaczZdarzeniaDoPrzyciskow() {
+      document.querySelectorAll('.wykonane').forEach(function(btn){
+        btn.onclick = function(){ oznaczWykonane(this); };
+      });
+    }
+
+    function oznaczWykonane(przycisk) {
+      // Przekreśla tylko treść elementu listy (bez przycisku)
+      var li = przycisk.parentElement;
+      var span = li.querySelector('.tresc');
+      if (span) {
+        span.style.textDecoration = 'line-through';
+      } else {
+        li.style.textDecoration = 'line-through';
+      }
+    }
+
+    function dodajZadanie() {
+      var pole = document.getElementById('noweZadanie');
+      var tekst = pole.value.trim();
+      if (!tekst) return;
+      var li = document.createElement('li');
+      var span = document.createElement('span');
+      span.className = 'tresc';
+      span.textContent = tekst + ' ';
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'wykonane';
+      btn.textContent = 'Wykonane';
+      btn.onclick = function(){ oznaczWykonane(btn); };
+      li.appendChild(span);
+      li.appendChild(btn);
+      document.getElementById('lista').appendChild(li);
+      pole.value = '';
+    }
+
+    document.getElementById('btnDodaj').onclick = dodajZadanie;
+    podlaczZdarzeniaDoPrzyciskow();
+  </script>
+</body>
+</html>
